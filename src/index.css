@@ -164,7 +164,9 @@ button {
   display: flex;
   align-items: center;
   gap: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .habit-card:hover {
@@ -292,7 +294,8 @@ button {
 }
 
 /* Стили элементов ввода */
-.form-input, .form-select {
+.form-input,
+.form-select {
   width: 100%;
   padding: 10px 14px;
   font-size: 0.95rem;
@@ -301,11 +304,14 @@ button {
   background-color: var(--bg-main);
   color: var(--text-main);
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 /* Фокус-состояния в деловом стиле */
-.form-input:focus, .form-select:focus {
+.form-input:focus,
+.form-select:focus {
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
@@ -337,4 +343,51 @@ button {
   font-size: 0.8rem;
   margin-top: 8px;
   font-weight: 500;
+}
+/* Контейнер календаря */
+.week-calendar {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+/* Кнопка отдельного дня */
+.calendar-day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  flex-grow: 1;
+}
+
+.day-name {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.day-number {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Эффект наведения и активный день */
+.calendar-day-btn:hover {
+  background-color: var(--bg-main);
+}
+
+.calendar-day-btn.active {
+  background-color: var(--pastel-blue);
+  color: var(--pastel-blue-text);
+}
+.calendar-day-btn.active .day-name {
+  color: var(--pastel-blue-text);
 }

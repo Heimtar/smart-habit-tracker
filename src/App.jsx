@@ -1,30 +1,32 @@
-import { useState } from 'react';
-import UserProfile from './components/UserProfile';
-import HabitCard from './components/HabitCard';
-import AddHabitForm from './components/AddHabitForm';
+import { useState } from "react";
+import UserProfile from "./components/UserProfile";
+import HabitCard from "./components/HabitCard";
+import AddHabitForm from "./components/AddHabitForm";
+import { startOfWeek, addDays, format } from "date-fns";
+import { ru } from "date-fns/locale"; // Для русских названий дней
 
 function App() {
   const [profile] = useState({
     level: 1,
     currentXP: 35,
     nextLevelXP: 100,
-    totalCompleted: 5
+    totalCompleted: 5,
   });
 
   // Полноценный setHabits, будем добавлять новые данные
   const [habits, setHabits] = useState([
     {
-      id: '1',
-      title: 'Изучать Алгоритмы и структуры данных',
-      difficulty: 'hard',
-      history: ['2026-08-16']
+      id: "1",
+      title: "Изучать Алгоритмы и структуры данных",
+      difficulty: "hard",
+      history: ["2026-08-16"],
     },
     {
-      id: '2',
-      title: 'Утренняя зарядка 15 минут',
-      difficulty: 'easy',
-      history: []
-    }
+      id: "2",
+      title: "Утренняя зарядка 15 минут",
+      difficulty: "easy",
+      history: [],
+    },
   ]);
 
   // Функция добавления новой привычки, которую передадим в форму
@@ -33,26 +35,58 @@ function App() {
       id: crypto.randomUUID(), // Генератор уникальных ID
       title: title,
       difficulty: difficulty,
-      createdAt: new Date().toISOString().split('T')[0], // Записываем сегодняшнюю дату в формате YYYY-MM-DD
-      history: [] // Изначально история выполнений пустая
+      createdAt: new Date().toISOString().split("T")[0], // Записываем сегодняшнюю дату в формате YYYY-MM-DD
+      history: [], // Изначально история выполнений пустая
     };
 
     // Обновляем стейт через иммутабельное копирование (спред-оператор)
     setHabits((prevHabits) => [newHabit, ...prevHabits]);
   };
+  // Переменная со стейтом для выбранного пользователем дня (по умолчанию — сегодня)
+  const [selectedDate, setSelectedDate] = useState(
+    format(new Date(), "yyyy-MM-dd"),
+  );
+
+  // Генерируем массив из 7 дней текущей недели
+  const currentDays = Array.from({ length: 7 }).map((_, index) => {
+    // Находим понедельник текущей недели
+    const monday = startOfWeek(new Date(), { weekStartsOn: 1 }); // 1 означает Понедельник
+    // Прибавляем индекс (0, 1, 2...), чтобы получить каждый день недели
+    const dayDate = addDays(monday, index);
+
+    return {
+      dayName: format(dayDate, "EEEEEE", { locale: ru }), // Получим "Пн", "Вт", "Ср"...
+      dayNumber: format(dayDate, "d"), // Получим "16", "17"...
+      fullIsoStr: format(dayDate, "yyyy-MM-dd"), // Строка формата "2026-08-16" для базы
+    };
+  });
 
   return (
     <div className="app-container">
       <UserProfile profile={profile} />
-      
+
       <main className="main-content">
         <h1 className="main-title">Смарт-трекер привычек</h1>
-        
+        <div className="week-calendar">
+          {currentDays.map((day) => {
+            const isSelected = day.fullIsoStr === selectedDate;
+            return (
+              <button
+                key={day.fullIsoStr}
+                className={`calendar-day-btn ${isSelected ? "active" : ""}`}
+                onClick={() => setSelectedDate(day.fullIsoStr)}
+              >
+                <span className="day-name">{day.dayName}</span>
+                <span className="day-number">{day.dayNumber}</span>
+              </button>
+            );
+          })}
+        </div>
         {/* Встраиваем форму и передаем ей функцию добавления */}
         <AddHabitForm onAdd={handleAddHabit} />
-        
+
         <div className="habits-list">
-          {habits.map(habit => (
+          {habits.map((habit) => (
             <HabitCard key={habit.id} habit={habit} />
           ))}
         </div>
