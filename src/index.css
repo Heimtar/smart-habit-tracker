@@ -391,3 +391,15 @@ button {
 .calendar-day-btn.active .day-name {
   color: var(--pastel-blue-text);
 }
+/* Мягкое приглушение карточки при выполнении */
+.habit-card.completed {
+  background-color: #fafafa;
+  border-color: #e2e8f0;
+  opacity: 0.8;
+}
+
+/* Зачеркивание и осветление текста */
+.habit-title.text-crossed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}

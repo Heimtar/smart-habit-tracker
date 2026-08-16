@@ -42,6 +42,27 @@ function App() {
     // Обновляем стейт через иммутабельное копирование (спред-оператор)
     setHabits((prevHabits) => [newHabit, ...prevHabits]);
   };
+  const handleToggleHabit = (habitId) => {
+    setHabits((prevHabits) =>
+      prevHabits.map((habit) => {
+        if (habit.id !== habitId) return habit;
+
+        // Проверяем, отмечена ли уже привычка на ВЫБРАННУЮ в календаре дату
+        const isCompletedToday = habit.history.includes(selectedDate);
+
+        // Иммутабельно обновляем историю выполнений
+        const updatedHistory = isCompletedToday
+          ? habit.history.filter((date) => date !== selectedDate) // Удаляем дату (сняли галочку)
+          : [...habit.history, selectedDate]; // Добавляем дату (поставили галочку)
+
+        return {
+          ...habit,
+          history: updatedHistory,
+        };
+      }),
+    );
+  };
+
   // Переменная со стейтом для выбранного пользователем дня (по умолчанию — сегодня)
   const [selectedDate, setSelectedDate] = useState(
     format(new Date(), "yyyy-MM-dd"),
@@ -85,9 +106,15 @@ function App() {
         {/* Встраиваем форму и передаем ей функцию добавления */}
         <AddHabitForm onAdd={handleAddHabit} />
 
+        {/*Передаем функцию клика и выбранную дату */}
         <div className="habits-list">
           {habits.map((habit) => (
-            <HabitCard key={habit.id} habit={habit} />
+            <HabitCard
+              key={habit.id}
+              habit={habit}
+              selectedDate={selectedDate}
+              onToggle={handleToggleHabit}
+            />
           ))}
         </div>
       </main>
