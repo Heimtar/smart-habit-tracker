@@ -148,3 +148,123 @@ button {
   font-weight: 700;
   letter-spacing: -0.02em; /* Легкое сужение букв для строгого стиля */
 }
+/* Список карточек */
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Стили карточки привычки */
+.habit-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Кастомный Чекбокс */
+.habit-checkbox-container {
+  display: block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.habit-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.habit-checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  background-color: transparent;
+  border: 2px solid var(--text-muted);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Состояние когда чекбокс нажат */
+.habit-checkbox:checked ~ .habit-checkmark {
+  background-color: var(--pastel-green);
+  border-color: var(--pastel-green-text);
+}
+
+.habit-checkbox:checked ~ .habit-checkmark:after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--pastel-green-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Информация о привычке */
+.habit-info {
+  flex-grow: 1; /* Занимает всё свободное пространство по центру */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.habit-title {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Пастельные бейджи сложности */
+.habit-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.badge-easy {
+  background-color: var(--pastel-blue);
+  color: var(--pastel-blue-text);
+}
+
+.badge-medium {
+  background-color: var(--pastel-amber);
+  color: var(--pastel-amber-text);
+}
+
+.badge-hard {
+  background-color: #fce8e6; /* Нежно-красный */
+  color: #c5221f;
+}
+
+/* Стрик (Серия дней) */
+.habit-streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-main);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
