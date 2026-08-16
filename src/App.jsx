@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UserProfile from "./components/UserProfile";
 import HabitCard from "./components/HabitCard";
 import AddHabitForm from "./components/AddHabitForm";
@@ -13,21 +13,31 @@ function App() {
     totalCompleted: 5,
   });
 
-  // Полноценный setHabits, будем добавлять новые данные
-  const [habits, setHabits] = useState([
-    {
-      id: "1",
-      title: "Изучать Алгоритмы и структуры данных",
-      difficulty: "hard",
-      history: ["2026-08-16"],
-    },
-    {
-      id: "2",
-      title: "Утренняя зарядка 15 минут",
-      difficulty: "easy",
-      history: [],
-    },
-  ]);
+  // Инициализируем стейт через функцию (Lazy State Initialization)
+  const [habits, setHabits] = useState(() => {
+    const savedHabits = localStorage.getItem("smart-habits");
+    // Если в хранилище что-то есть — парсим JSON, если пусто — возвращаем дефолтный массив
+    return savedHabits
+      ? JSON.parse(savedHabits)
+      : [
+          {
+            id: "1",
+            title: "Изучать Алгоритмы и структуры данных",
+            difficulty: "hard",
+            history: ["2026-08-16"],
+          },
+          {
+            id: "2",
+            title: "Утренняя зарядка 15 минут",
+            difficulty: "easy",
+            history: [],
+          },
+        ];
+  });
+  // Синхронизация стейта привычек с LocalStorage
+  useEffect(() => {
+    localStorage.setItem("smart-habits", JSON.stringify(habits));
+  }, [habits]); // Хук будет срабатывать КАЖДЫЙ РАЗ, когда меняется массив habits
 
   // Функция добавления новой привычки, которую передадим в форму
   const handleAddHabit = ({ title, difficulty }) => {
