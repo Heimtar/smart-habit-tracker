@@ -6,7 +6,7 @@ import { startOfWeek, addDays, format } from "date-fns";
 import { ru } from "date-fns/locale"; // Для русских названий дней
 
 function App() {
-  const [profile] = useState({
+  const [profile, setProfile] = useState({
     level: 1,
     currentXP: 35,
     nextLevelXP: 100,
@@ -53,22 +53,65 @@ function App() {
     setHabits((prevHabits) => [newHabit, ...prevHabits]);
   };
   const handleToggleHabit = (habitId) => {
+    // Сначала находим привычку, по которой кликнули, чтобы узнать её сложность
+    const targetHabit = habits.find((h) => h.id === habitId);
+    if (!targetHabit) return;
+
+    // Определяем, сколько XP дает эта привычка
+    const xpValues = { easy: 10, medium: 20, hard: 40 };
+    const xpReward = xpValues[targetHabit.difficulty] || 10;
+
+    // Проверяем, была ли она уже выполнена на выбранную дату
+    const isCompletedOnDate = targetHabit.history.includes(selectedDate);
+
+    // 1. ОБНОВЛЯЕМ ПРОФИЛЬ (ГЕЙМИФИКАЦИЯ)
+    setProfile((prevProfile) => {
+      // Если привычка была выполнена — мы её отменяем (вычитаем XP), иначе — добавляем XP
+      const xpChange = isCompletedOnDate ? -xpReward : xpReward;
+      const completedChange = isCompletedOnDate ? -1 : 1;
+
+      let newXP = prevProfile.currentXP + xpChange;
+      let newLevel = prevProfile.level;
+      let newNextLevelXP = prevProfile.nextLevelXP;
+
+      // ЛОГИКА LEVEL UP (Повышение уровня)
+      if (newXP >= newNextLevelXP) {
+        newXP = newXP - newNextLevelXP; // Переносим остаток опыта на следующий уровень
+        newLevel += 1;
+        newNextLevelXP = newLevel * 100; // Формула прогрессии сложности
+      }
+      // ЛОГИКА LEVEL DOWN (Защита от ухода опыта в минус при снятии галочки)
+      else if (newXP < 0) {
+        if (newLevel > 1) {
+          newLevel -= 1;
+          newNextLevelXP = newLevel * 100;
+          newXP = newNextLevelXP + newXP; // Восстанавливаем шкалу с конца предыдущего уровня
+        } else {
+          newXP = 0; // На 1 уровне опыт не может упасть ниже нуля
+        }
+      }
+
+      return {
+        ...prevProfile,
+        level: newLevel,
+        currentXP: newXP,
+        nextLevelXP: newNextLevelXP,
+        totalCompleted: Math.max(
+          0,
+          prevProfile.totalCompleted + completedChange,
+        ),
+      };
+    });
+
+    // 2. ОБНОВЛЯЕМ ПРИВЫЧКИ
     setHabits((prevHabits) =>
       prevHabits.map((habit) => {
         if (habit.id !== habitId) return habit;
+        const updatedHistory = isCompletedOnDate
+          ? habit.history.filter((date) => date !== selectedDate)
+          : [...habit.history, selectedDate];
 
-        // Проверяем, отмечена ли уже привычка на ВЫБРАННУЮ в календаре дату
-        const isCompletedToday = habit.history.includes(selectedDate);
-
-        // Иммутабельно обновляем историю выполнений
-        const updatedHistory = isCompletedToday
-          ? habit.history.filter((date) => date !== selectedDate) // Удаляем дату (сняли галочку)
-          : [...habit.history, selectedDate]; // Добавляем дату (поставили галочку)
-
-        return {
-          ...habit,
-          history: updatedHistory,
-        };
+        return { ...habit, history: updatedHistory };
       }),
     );
   };
