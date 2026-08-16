@@ -43,3 +43,108 @@ button {
   border: none;
   background: none;
 }
+/* Контейнер приложения (две колонки) */
+.app-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+}
+
+/* Карточка профиля */
+.profile-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  align-self: start; /* Чтобы карточка не растягивалась по высоте */
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-avatar {
+  width: 48px;
+  height: 48px;
+  background-color: var(--pastel-blue);
+  color: var(--pastel-blue-text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.profile-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.profile-level {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Полоса прогресса XP */
+.xp-container {
+  margin-bottom: 24px;
+}
+
+.xp-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.xp-track {
+  height: 8px;
+  background-color: var(--bg-main);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.xp-bar {
+  height: 100%;
+  background-color: var(--accent-primary);
+  transition: width 0.3s ease; /* Плавное увеличение полосы */
+}
+
+/* Сетка мини-статистики */
+.stats-grid {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em; /* Легкое сужение букв для строгого стиля */
+}
