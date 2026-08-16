@@ -268,3 +268,73 @@ button {
   font-size: 0.85rem;
   font-weight: 600;
 }
+/* Контейнер формы */
+.add-form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.input-group {
+  flex-grow: 2; /* Инпут занимает больше всего места */
+}
+
+.select-group {
+  flex-grow: 1;
+}
+
+/* Стили элементов ввода */
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Фокус-состояния в деловом стиле */
+.form-input:focus, .form-select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Ошибка валидации на инпуте */
+.form-input.input-error {
+  border-color: #fce8e6;
+  background-color: #fdf2f2;
+}
+
+/* Кнопка отправки */
+.form-submit-btn {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.form-submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* Текст ошибки */
+.form-error-text {
+  color: #c5221f;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  font-weight: 500;
+}
