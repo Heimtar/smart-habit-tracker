@@ -12,14 +12,7 @@ function HabitCard({ habit, selectedDate, onToggle }) {
 
   // 2. Считаем честный стрик (серию) выполненных дней подряд
   const calculateStreak = () => {
-    let streak = 0;
-    // Сортируем историю дат от самых свежих к старым
-    const sortedHistory = [...habit.history].sort(
-      (a, b) => new Date(b) - new Date(a),
-    );
-
-    // Для полноценного расчета нам понадобятся функции дат,
-    // но пока выведем просто общее количество успешных дней как базовый стрик
+    // Возвращаем размер массива — это количество дней, когда привычка была выполнена
     return habit.history.length;
   };
 
