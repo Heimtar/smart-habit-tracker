@@ -1,3 +1,5 @@
+import { subDays, format } from "date-fns";
+
 function HabitCard({ habit, selectedDate, onToggle, onDelete }) {
   const difficultyLabels = {
     easy: { text: "Легко (+10 XP)", className: "badge-easy" },
@@ -12,8 +14,45 @@ function HabitCard({ habit, selectedDate, onToggle, onDelete }) {
 
   // 2. Считаем честный стрик (серию) выполненных дней подряд
   const calculateStreak = () => {
-    // Возвращаем размер массива — это количество дней, когда привычка была выполнена
-    return habit.history.length;
+    if (habit.history.length === 0) return 0;
+
+    // Получаем строковые даты для "Сегодня" и "Вчера" в системном формате
+    const todayStr = format(new Date(), "yyyy-MM-dd");
+    const yesterdayStr = format(subDays(new Date(), 1), "yyyy-MM-dd");
+
+    // Если привычка не отмечена ни сегодня, ни вчера — значит, серия прервалась (стрик 0)
+    if (
+      !habit.history.includes(todayStr) &&
+      !habit.history.includes(yesterdayStr)
+    ) {
+      return 0;
+    }
+
+    // Сортируем историю от новых дат к старым, чтобы идти по порядку
+    const sortedHistory = [...habit.history].sort(
+      (a, b) => new Date(b) - new Date(a),
+    );
+
+    let streak = 0;
+    // Начинаем проверку с самого свежего выполненного дня в истории
+    let currentDateToCheck = new Date(sortedHistory[0]);
+
+    // Бесконечный цикл, который мы прервем вручную, когда серия закончится
+    while (true) {
+      const dateStr = format(currentDateToCheck, "yyyy-MM-dd");
+
+      // Если эта дата есть в истории выполнений — серия продолжается
+      if (habit.history.includes(dateStr)) {
+        streak++;
+        // Шагаем на 1 день назад для следующей проверки
+        currentDateToCheck = subDays(currentDateToCheck, 1);
+      } else {
+        // Как только даты нет в истории — серия прервалась, выходим из цикла
+        break;
+      }
+    }
+
+    return streak;
   };
 
   const currentStreak = calculateStreak();
