@@ -4,13 +4,20 @@ import HabitCard from "./components/HabitCard";
 import AddHabitForm from "./components/AddHabitForm";
 import { startOfWeek, addDays, format } from "date-fns";
 import { ru } from "date-fns/locale"; // Для русских названий дней
+import confetti from "canvas-confetti";
 
 function App() {
-  const [profile, setProfile] = useState({
-    level: 1,
-    currentXP: 35,
-    nextLevelXP: 100,
-    totalCompleted: 5,
+  // Инициализируем профиль из localStorage, либо даем дефолтные значения
+  const [profile, setProfile] = useState(() => {
+    const savedProfile = localStorage.getItem("smart-profile");
+    return savedProfile
+      ? JSON.parse(savedProfile)
+      : {
+          level: 1,
+          currentXP: 0,
+          nextLevelXP: 100,
+          totalCompleted: 0,
+        };
   });
 
   // Инициализируем стейт через функцию (Lazy State Initialization)
@@ -38,6 +45,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("smart-habits", JSON.stringify(habits));
   }, [habits]); // Хук будет срабатывать КАЖДЫЙ РАЗ, когда меняется массив habits
+  // Синхронизация профиля с LocalStorage
+  useEffect(() => {
+    localStorage.setItem("smart-profile", JSON.stringify(profile));
+  }, [profile]); // Срабатывает каждый раз, когда меняется объект profile
 
   // Функция добавления новой привычки, которую передадим в форму
   const handleAddHabit = ({ title, difficulty }) => {
@@ -79,6 +90,13 @@ function App() {
         newXP = newXP - newNextLevelXP; // Переносим остаток опыта на следующий уровень
         newLevel += 1;
         newNextLevelXP = newLevel * 100; // Формула прогрессии сложности
+        // Запускаем конфетти
+        confetti({
+          particleCount: 150, // Количество частичек
+          spread: 80, // Угол разлета в градусах
+          origin: { y: 0.6 }, // Чуть ниже центра экрана, чтобы летело вверх
+          colors: ["#4f46e5", "#a78bfa", "#34d399", "#fbbf24"], // пастельные цвета из темы
+        });
       }
       // ЛОГИКА LEVEL DOWN (Защита от ухода опыта в минус при снятии галочки)
       else if (newXP < 0) {
