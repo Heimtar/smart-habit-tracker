@@ -135,6 +135,12 @@ function App() {
       }),
     );
   };
+  const handleDeleteHabit = (habitId) => {
+    // Фильтруем массив: оставляем только те привычки, у которых ID не равен удаляемому
+    setHabits((prevHabits) =>
+      prevHabits.filter((habit) => habit.id !== habitId),
+    );
+  };
 
   // Переменная со стейтом для выбранного пользователем дня (по умолчанию — сегодня)
   const [selectedDate, setSelectedDate] = useState(
@@ -187,6 +193,7 @@ function App() {
               habit={habit}
               selectedDate={selectedDate}
               onToggle={handleToggleHabit}
+              onDelete={handleDeleteHabit}
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-function HabitCard({ habit, selectedDate, onToggle }) {
+function HabitCard({ habit, selectedDate, onToggle, onDelete }) {
   const difficultyLabels = {
     easy: { text: "Легко (+10 XP)", className: "badge-easy" },
     medium: { text: "Средне (+20 XP)", className: "badge-medium" },
@@ -50,6 +50,17 @@ function HabitCard({ habit, selectedDate, onToggle }) {
           <span className="streak-count">{currentStreak} дн.</span>
         </div>
       )}
+      {/* КНОПКА УДАЛЕНИЯ ПРИВЫЧКИ */}
+      <button
+        className="habit-delete-btn"
+        onClick={(e) => {
+          e.stopPropagation(); // Защита: предотвращает случайный клик по самой карточке
+          onDelete(habit.id);
+        }}
+        title="Удалить привычку"
+      >
+        &times; {/* Текстовый крестик, который мы красиво стилизуем */}
+      </button>
     </div>
   );
 }

@@ -403,3 +403,25 @@ button {
   text-decoration: line-through;
   color: var(--text-muted);
 }
+/* Базовое состояние кнопки удаления */
+.habit-delete-btn {
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  opacity: 0; /* Скрываем кнопку по умолчанию */
+  transition: all 0.2s ease;
+  margin-left: 8px;
+}
+
+/* Показываем кнопку только при наведении мыши на КАРТОЧКУ */
+.habit-card:hover .habit-delete-btn {
+  opacity: 1;
+}
+
+/* Эффект при наведении на сам крестик */
+.habit-delete-btn:hover {
+  background-color: #fce8e6; /* Нежно-красный пастельный фон */
+  color: #c5221f; /* Строгий красный текст */
+}
