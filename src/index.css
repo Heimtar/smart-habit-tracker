@@ -480,3 +480,94 @@ button {
   /* Подключаем анимацию при монтировании компонента */
   animation: fadeInCard 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Размытый темный фон, перекрывающий все приложение */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(
+    33,
+    37,
+    41,
+    0.4
+  ); /* Наш графитовый цвет с прозрачностью */
+  backdrop-filter: blur(4px); /* Трендовое мягкое размытие заднего фона */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeInOverlay 0.2s ease forwards;
+}
+
+/* Белая карточка по центру */
+.modal-content-box {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+  animation: scaleInModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-badge-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.modal-title-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.modal-descr-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* Кнопка закрытия */
+.modal-close-btn {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.modal-close-btn:hover {
+  opacity: 0.9;
+}
+
+/* Анимации для модалки */
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.9); /* Окно слегка уменьшено */
+  }
+  to {
+    opacity: 1;
+    transform: scale(1); /* Плавный прыжок вперед с эффектом упругости */
+  }
+}

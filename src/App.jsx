@@ -19,6 +19,11 @@ function App() {
           totalCompleted: 0,
         };
   });
+  // Стейт для управления модальным окном Level Up
+  const [levelUpModal, setLevelUpModal] = useState({
+    isOpen: false,
+    newLevel: 1,
+  });
 
   // Инициализируем стейт через функцию (Lazy State Initialization)
   const [habits, setHabits] = useState(() => {
@@ -90,6 +95,8 @@ function App() {
         newXP = newXP - newNextLevelXP; // Переносим остаток опыта на следующий уровень
         newLevel += 1;
         newNextLevelXP = newLevel * 100; // Формула прогрессии сложности
+        // Включаем модальное окно и передаем туда свежий уровень
+        setLevelUpModal({ isOpen: true, newLevel: newLevel });
         // Запускаем конфетти
         confetti({
           particleCount: 120, // Оптимальное количество для кругового взрыва
@@ -198,6 +205,26 @@ function App() {
           ))}
         </div>
       </main>
+      {/* МОДАЛЬНОЕ ОКНО ПОВЫШЕНИЯ УРОВНЯ */}
+      {levelUpModal.isOpen && (
+        <div className="modal-overlay">
+          <div className="modal-content-box">
+            <span className="modal-badge-icon">👑</span>
+            <h2 className="modal-title-text">Новый уровень!</h2>
+            <p className="modal-descr-text">
+              Поздравляем! Вы достигли{" "}
+              <strong>{levelUpModal.newLevel} уровня</strong> в прокачке своих
+              привычек.
+            </p>
+            <button
+              className="modal-close-btn"
+              onClick={() => setLevelUpModal({ isOpen: false, newLevel: 1 })}
+            >
+              Продолжить путь
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
