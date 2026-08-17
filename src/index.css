@@ -398,10 +398,35 @@ button {
   opacity: 0.8;
 }
 
-/* Зачеркивание и осветление текста */
+/* Стиль зачеркивания текста */
+.habit-title {
+  position: relative;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: color 0.3s ease;
+}
+
+/* Эффект вычеркивания линии слева направо через псевдоэлемент */
+.habit-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0; /* Изначально линия имеет длину 0 */
+  height: 2px;
+  background-color: var(--text-muted);
+  transition: width 0.3s ease; /* Плавное растягивание линии */
+}
+
+/* Когда привычка выполнена, линия растягивается на 100%, а текст сереет */
 .habit-title.text-crossed {
-  text-decoration: line-through;
   color: var(--text-muted);
+}
+
+.habit-title.text-crossed::after {
+  width: 100%;
 }
 /* Базовое состояние кнопки удаления */
 .habit-delete-btn {
@@ -424,4 +449,34 @@ button {
 .habit-delete-btn:hover {
   background-color: #fce8e6; /* Нежно-красный пастельный фон */
   color: #c5221f; /* Строгий красный текст */
+}
+/* Ключевые кадры для плавного появления новой карточки */
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(10px); /* Карточка мягко поднимается снизу */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Применяем анимацию к карточке привычки */
+.habit-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.3s ease,
+    opacity 0.3s ease;
+
+  /* Подключаем анимацию при монтировании компонента */
+  animation: fadeInCard 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
