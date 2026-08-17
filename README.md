@@ -1,16 +1,41 @@
-# React + Vite
+# 📈 Smart Habit Tracker (Смарт-трекер привычек с геймификацией)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивный трекер личных привычек, разработанный в строгом бизнес-минимализме (SaaS-стиль). Проект имитирует реальную бизнес-задачу по управлению сложными структурами данных, расчету временных интервалов и построению интерактивных игровых механик для повышения удержания пользователей (Retention).
 
-Currently, two official plugins are available:
+## 🚀 Ключевые фичи и решенные инженерные задачи
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Интерактивный календарь:** Реализована сетка на 7 дней текущей недели с возможностью переключения дней и динамической привязкой выполненных задач к выбранной дате.
+- **Бизнес-логика дат (`date-fns`):** Написан отказоустойчивый алгоритм расчета непрерывных серий дней (стриков) на базе чистых функций JavaScript, исключающий ложные срабатывания при пропусках.
+- **Полноценный CRUD:** Управляемая форма добавления привычек с жесткой валидацией на пустые строки и кастомная система удаления карточек с защитой от всплытия событий (`stopPropagation`).
+- **Игровая математика (RPG-прогрессия):** Разработана система начисления опыта (XP) в зависимости от сложности задачи с алгоритмами автоматического перехода на новый уровень (`Level Up`) и безопасного отката назад (`Level Down`).
+- **Энергонезависимость (State Persistence):** Настроена бесшовная синхронизация состояния привычек и профиля пользователя с `localStorage` через механизмы отложенной инициализации (Lazy Initialization).
+- **Премиальный UX/UI:** Интерфейс выполнен в пастельной палитре с использованием продвинутых CSS-анимаций (эффект упругой модалки, плавное прочерчивание линии выполнения, `backdrop-filter` размытие).
 
-## React Compiler
+## 🛠 Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 18, JavaScript (ES6+), JSX
+- **Сборщик:** Vite (сверхбыстрая сборка и Hot Module Replacement)
+- **Работа с датами:** `date-fns` (с русской локализацией)
+- **Эффекты:** `canvas-confetti` (анимированные радиальные салюты)
+- **Стилизация:** Чистый CSS3 с использованием CSS-переменных, CSS Grid, Flexbox и кастомных анимаций `@keyframes`
+- **Контроль версий:** Git (стандарт коммитов `Conventional Commits`)
 
-## Expanding the ESLint configuration
+## 📦 Инструкция по локальному запуску
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Клонировать репозиторий:
+   ```bash
+   git clone https://github.com/Heimtar/smart-habit-tracker.git
+   ```
+2. Перейти в папку проекта:
+   ```bash
+   cd smart-habit-tracker
+   ```
+3. Установить зависимости:
+   ```bash
+   npm install
+   ```
+4. Запустить сервер разработки:
+   ```bash
+   npm run dev
+   ```
+5. Открыть приложение в браузере по адресу `http://localhost:5173`.
